@@ -12,7 +12,23 @@ export function Header({ copy, lang, onLangChange }: HeaderProps) {
       <div className="wrap header-inner">
         <a className="wordmark" href="#top">
           <span className="wordmark-mark" aria-hidden="true">
-            AT
+            <svg viewBox="0 0 32 32" width="28" height="28">
+              <circle cx="16" cy="16" r="16" fill="#f2a516" />
+              <path
+                d="M7 19.5c2.2-6.4 5.4-9.4 9-9.4s6.8 3 9 9.4"
+                fill="none"
+                stroke="#0c1b2e"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+              />
+              <path
+                d="M8.5 20.5h15"
+                fill="none"
+                stroke="#0c1b2e"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+              />
+            </svg>
           </span>
           <span>
             Ameri<span>Tech</span>

@@ -17,26 +17,29 @@ export type Port = {
   /** Schematic map position, not a navigational chart. */
   mapX: number
   mapY: number
+  labelDx: number
+  labelDy: number
+  labelAnchor: 'start' | 'middle' | 'end'
 }
 
 export const BALTIMORE = {
   lat: 39.2667,
   lon: -76.5794,
-  mapX: 78,
-  mapY: 92,
+  mapX: 132,
+  mapY: 104,
 }
 
 export const PORTS: Port[] = [
-  { id: 'lagos', lat: 6.4474, lon: 3.3903, mapX: 428, mapY: 248 },
-  { id: 'cotonou', lat: 6.351, lon: 2.433, mapX: 414, mapY: 252 },
-  { id: 'lome', lat: 6.137, lon: 1.29, mapX: 400, mapY: 256 },
-  { id: 'tema', lat: 5.633, lon: -0.016, mapX: 386, mapY: 258 },
-  { id: 'abidjan', lat: 5.294, lon: -4.012, mapX: 368, mapY: 256 },
-  { id: 'monrovia', lat: 6.348, lon: -10.798, mapX: 348, mapY: 244 },
-  { id: 'freetown', lat: 8.49, lon: -13.234, mapX: 338, mapY: 226 },
-  { id: 'conakry', lat: 9.509, lon: -13.712, mapX: 334, mapY: 214 },
-  { id: 'banjul', lat: 13.447, lon: -16.573, mapX: 328, mapY: 188 },
-  { id: 'dakar', lat: 14.685, lon: -17.43, mapX: 324, mapY: 174 },
+  { id: 'lagos', lat: 6.4474, lon: 3.3903, mapX: 772, mapY: 252, labelDx: -2, labelDy: -14, labelAnchor: 'end' },
+  { id: 'cotonou', lat: 6.351, lon: 2.433, mapX: 738, mapY: 258, labelDx: 0, labelDy: 20, labelAnchor: 'middle' },
+  { id: 'lome', lat: 6.137, lon: 1.29, mapX: 704, mapY: 260, labelDx: 0, labelDy: -14, labelAnchor: 'middle' },
+  { id: 'tema', lat: 5.633, lon: -0.016, mapX: 668, mapY: 260, labelDx: 0, labelDy: 20, labelAnchor: 'middle' },
+  { id: 'abidjan', lat: 5.294, lon: -4.012, mapX: 630, mapY: 254, labelDx: 0, labelDy: -14, labelAnchor: 'middle' },
+  { id: 'monrovia', lat: 6.348, lon: -10.798, mapX: 592, mapY: 238, labelDx: -12, labelDy: 4, labelAnchor: 'end' },
+  { id: 'freetown', lat: 8.49, lon: -13.234, mapX: 568, mapY: 218, labelDx: -12, labelDy: 4, labelAnchor: 'end' },
+  { id: 'conakry', lat: 9.509, lon: -13.712, mapX: 556, mapY: 196, labelDx: -12, labelDy: 4, labelAnchor: 'end' },
+  { id: 'banjul', lat: 13.447, lon: -16.573, mapX: 546, mapY: 168, labelDx: -12, labelDy: 4, labelAnchor: 'end' },
+  { id: 'dakar', lat: 14.685, lon: -17.43, mapX: 542, mapY: 146, labelDx: -12, labelDy: -6, labelAnchor: 'end' },
 ]
 
 export const DEFAULT_PORT_ID: PortId = 'tema'

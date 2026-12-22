@@ -93,7 +93,7 @@ export function RequestForm({
 
   if (previewOpen) {
     return (
-      <div className="panel request-panel">
+      <div className="panel request-panel preview-panel">
         <h3>{copy.previewTitle}</h3>
         <p>{copy.previewLead}</p>
         {!liveReady ? (
@@ -102,7 +102,7 @@ export function RequestForm({
             <p>{copy.sendingDisabledDetail}</p>
           </div>
         ) : null}
-        <label className="field">
+        <label className="field preview-message">
           <span>{copy.previewLabel}</span>
           <textarea
             rows={9}

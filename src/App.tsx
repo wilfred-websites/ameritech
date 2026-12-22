@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Faq } from './components/Faq'
 import { Header } from './components/Header'
+import { WhatsAppIcon } from './components/Icons'
 import { RequestForm } from './components/RequestForm'
+import { Reveal } from './components/Reveal'
 import { RouteMap } from './components/RouteMap'
 import { TrackingDemo } from './components/TrackingDemo'
 import { canSendWhatsApp, whatsappHref } from './config/contact'
@@ -23,13 +25,14 @@ import { formatNumber } from './lib/format'
 import type { VehicleType } from './lib/validate'
 
 const VEHICLE_CARDS: Exclude<VehicleType, 'van'>[] = ['sedan', 'suv', 'pickup']
+const WHO_ACCENTS = ['amber', 'teal', 'green'] as const
 
 function scrollToId(id: string) {
   const node = document.getElementById(id)
   if (!node) return
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const header = document.querySelector('.site-header')
-  const offset = (header instanceof HTMLElement ? header.offsetHeight : 72) + 12
+  const offset = (header instanceof HTMLElement ? header.offsetHeight : 66) + 12
   const top = node.getBoundingClientRect().top + window.scrollY - offset
   window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' })
 }
@@ -39,6 +42,7 @@ export default function App() {
   const [portId, setPortId] = useState<PortId>(DEFAULT_PORT_ID)
   const [vehicleType, setVehicleType] = useState<VehicleType>('sedan')
   const [whatsappHint, setWhatsappHint] = useState(false)
+  const [langSwap, setLangSwap] = useState(false)
   const copy = messages[lang]
   const port = getPort(portId)
 
@@ -57,7 +61,11 @@ export default function App() {
   }, [copy.metaTitle, lang])
 
   function changeLang(next: Lang) {
+    if (next === lang) return
     setLang(next)
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    setLangSwap(true)
+    window.setTimeout(() => setLangSwap(false), 320)
   }
 
   function requestVehicle(type: VehicleType) {
@@ -93,48 +101,52 @@ export default function App() {
         {copy.skip}
       </a>
       <Header copy={copy} lang={lang} onLangChange={changeLang} />
-      <main id="main">
+      <main id="main" className={langSwap ? 'is-lang-swap' : undefined}>
         <section className="hero" id="top">
           <div className="hero-photo" aria-hidden="true" />
-          <div className="wrap hero-grid">
+          <div className="wrap">
             <div className="hero-copy">
-              <p className="hero-kicker">{copy.heroEyebrow}</p>
+              <p className="hero-kicker">
+                <span className="kicker-dot" aria-hidden="true" />
+                {copy.heroEyebrow}
+              </p>
               <h1>
-                {copy.heroTitle} <em>{copy.heroTitleAccent}</em>
+                {copy.heroTitle} <em>{copy.heroTitleAccent}</em>{' '}
+                {copy.heroTitleRest}
               </h1>
               <p className="hero-lead">{copy.heroLead}</p>
               <div className="hero-actions">
                 <a className="btn btn-amber" href="#request">
-                  {copy.requestCar}
+                  {copy.requestCar} →
                 </a>
                 <button
                   type="button"
                   className="btn btn-whatsapp"
                   onClick={openWhatsAppOrRequest}
                 >
+                  <WhatsAppIcon />
                   {copy.chatWhatsApp}
                 </button>
               </div>
             </div>
-            <div className="dest-card" id="destination">
+
+            <div className="dest-panel" id="destination">
               <RouteMap copy={copy} portId={portId} onPortChange={setPortId} />
               <div className="dest-fields">
-                <p className="eyebrow">{copy.destEyebrow}</p>
-                <h2>{copy.destTitle}</h2>
-                <p>{copy.destLead}</p>
-                <label className="field">
-                  <span>{copy.destSelect}</span>
-                  <select
-                    value={portId}
-                    onChange={(event) => setPortId(event.target.value as PortId)}
-                  >
-                    {PORTS.map((item) => (
-                      <option key={item.id} value={item.id}>
-                        {copy.ports[item.id]}
-                      </option>
-                    ))}
-                  </select>
+                <label className="dest-kicker" htmlFor="dest-port">
+                  {copy.destEyebrow}
                 </label>
+                <select
+                  id="dest-port"
+                  value={portId}
+                  onChange={(event) => setPortId(event.target.value as PortId)}
+                >
+                  {PORTS.map((item) => (
+                    <option key={item.id} value={item.id}>
+                      {copy.ports[item.id]}
+                    </option>
+                  ))}
+                </select>
                 <dl className="dest-stats">
                   <div>
                     <dt>{copy.destFrom}</dt>
@@ -146,7 +158,7 @@ export default function App() {
                   </div>
                   <div>
                     <dt>{copy.destDistance}</dt>
-                    <dd>
+                    <dd className="dest-distance">
                       ≈ {distance.nm} nm · {distance.km} km
                     </dd>
                   </div>
@@ -158,7 +170,7 @@ export default function App() {
         </section>
 
         <section className="section sand" id="how">
-          <div className="wrap">
+          <Reveal className="wrap">
             <p className="eyebrow">{copy.howEyebrow}</p>
             <h2>{copy.howTitle}</h2>
             <p className="section-lead">{copy.howLead}</p>
@@ -171,11 +183,11 @@ export default function App() {
                 </li>
               ))}
             </ol>
-          </div>
+          </Reveal>
         </section>
 
         <section className="section" id="cars">
-          <div className="wrap">
+          <Reveal className="wrap">
             <p className="eyebrow">{copy.carsEyebrow}</p>
             <h2>{copy.carsTitle}</h2>
             <p className="section-lead">{copy.carsLead}</p>
@@ -187,25 +199,27 @@ export default function App() {
                   className="vehicle-card"
                   onClick={() => requestVehicle(type)}
                 >
-                  <img
-                    src={`/photos/${type}.jpg`}
-                    alt={copy.vehicles[type].alt}
-                    width="1400"
-                    height="933"
-                  />
-                  <div>
+                  <span className="vehicle-photo">
+                    <img
+                      src={`/photos/${type}.jpg`}
+                      alt={copy.vehicles[type].alt}
+                      width="1400"
+                      height="933"
+                    />
+                  </span>
+                  <span className="vehicle-body">
                     <h3>{copy.vehicles[type].title}</h3>
                     <p>{copy.vehicles[type].body}</p>
-                    <span className="text-link">{copy.carsCta}</span>
-                  </div>
+                    <span className="text-link">{copy.carsCta} →</span>
+                  </span>
                 </button>
               ))}
             </div>
-          </div>
+          </Reveal>
         </section>
 
         <section className="section navy" id="papers">
-          <div className="wrap split">
+          <Reveal className="wrap split">
             <div>
               <p className="eyebrow on-dark">{copy.papersEyebrow}</p>
               <h2>{copy.papersTitle}</h2>
@@ -213,8 +227,13 @@ export default function App() {
               <ul className="check-list">
                 {copy.papersItems.map((item) => (
                   <li key={item.title}>
-                    <strong>{item.title}</strong>
-                    <span>{item.body}</span>
+                    <span className="check-mark" aria-hidden="true">
+                      ✓
+                    </span>
+                    <div>
+                      <strong>{item.title}</strong>
+                      <span>{item.body}</span>
+                    </div>
                   </li>
                 ))}
               </ul>
@@ -226,11 +245,11 @@ export default function App() {
               width="1600"
               height="1067"
             />
-          </div>
+          </Reveal>
         </section>
 
         <section className="section sand" id="shipping">
-          <div className="wrap">
+          <Reveal className="wrap">
             <p className="eyebrow">{copy.shipEyebrow}</p>
             <h2>{copy.shipTitle}</h2>
             <p className="section-lead">{copy.shipLead}</p>
@@ -268,17 +287,20 @@ export default function App() {
                 </div>
               </article>
             </div>
-          </div>
+          </Reveal>
         </section>
 
-        <section className="section" id="who">
-          <div className="wrap">
+        <section className="section sand who-section" id="who">
+          <Reveal className="wrap">
             <p className="eyebrow">{copy.whoEyebrow}</p>
             <h2>{copy.whoTitle}</h2>
             <p className="section-lead">{copy.whoLead}</p>
             <div className="who-grid">
-              {copy.audiences.map((item) => (
-                <article key={item.title} className="who-card">
+              {copy.audiences.map((item, index) => (
+                <article
+                  key={item.title}
+                  className={`who-card accent-${WHO_ACCENTS[index]}`}
+                >
                   <h3>{item.title}</h3>
                   <p>{item.body}</p>
                 </article>
@@ -293,16 +315,18 @@ export default function App() {
               />
               <figcaption>{copy.whoBanner}</figcaption>
             </figure>
-          </div>
+          </Reveal>
         </section>
 
         <section className="section request-section" id="request">
-          <div className="wrap">
-            <p className="eyebrow">{copy.requestEyebrow}</p>
-            <h2 id="request-heading" tabIndex={-1}>
-              {copy.requestTitle}
-            </h2>
-            <p className="section-lead">{copy.requestLead}</p>
+          <Reveal className="wrap">
+            <div className="request-intro">
+              <p className="eyebrow">{copy.requestEyebrow}</p>
+              <h2 id="request-heading" tabIndex={-1}>
+                {copy.requestTitle}
+              </h2>
+              <p className="section-lead">{copy.requestLead}</p>
+            </div>
             <div className="request-grid">
               <RequestForm
                 copy={copy}
@@ -315,7 +339,7 @@ export default function App() {
               />
               <TrackingDemo copy={copy} portId={portId} />
             </div>
-          </div>
+          </Reveal>
         </section>
 
         <Faq copy={copy} />
@@ -326,13 +350,14 @@ export default function App() {
             <p>{copy.ctaLead}</p>
             <div className="hero-actions">
               <a className="btn btn-amber" href="#request">
-                {copy.requestCar}
+                {copy.requestCar} →
               </a>
               <button
                 type="button"
                 className="btn btn-whatsapp"
                 onClick={openWhatsAppOrRequest}
               >
+                <WhatsAppIcon />
                 {copy.chatWhatsApp}
               </button>
             </div>

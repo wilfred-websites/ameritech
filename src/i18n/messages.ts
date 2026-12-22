@@ -18,6 +18,7 @@ export type Messages = {
   heroEyebrow: string
   heroTitle: string
   heroTitleAccent: string
+  heroTitleRest: string
   heroLead: string
   requestCar: string
   chatWhatsApp: string
@@ -140,11 +141,12 @@ export const messages: Record<Lang, Messages> = {
     heroEyebrow: 'Baltimore, Maryland → West Africa',
     heroTitle: 'U.S. auction cars,',
     heroTitleAccent: 'shipped to your port',
+    heroTitleRest: 'in West Africa.',
     heroLead:
       'Tell us the vehicle you need. We search auctions across the United States, wait for your approval before any bid, prepare the export paperwork, and ship from Baltimore to the West African port you choose.',
     requestCar: 'Request a car',
     chatWhatsApp: 'Chat on WhatsApp',
-    destEyebrow: 'Destination',
+    destEyebrow: 'Where should it go?',
     destTitle: 'Where should the car go?',
     destLead:
       'Baltimore is the origin. Pick a destination port to see the straight-line distance across the Atlantic.',
@@ -404,11 +406,12 @@ export const messages: Record<Lang, Messages> = {
     heroEyebrow: 'Baltimore, Maryland → Afrique de l’Ouest',
     heroTitle: 'Voitures d’enchères U.S.,',
     heroTitleAccent: 'expédiées jusqu’à votre port',
+    heroTitleRest: 'en Afrique de l’Ouest.',
     heroLead:
       'Dites-nous le véhicule qu’il vous faut. Nous cherchons dans les enchères aux États-Unis, nous attendons votre accord avant toute offre, nous préparons les papiers d’export, puis nous expédions depuis Baltimore vers le port ouest-africain de votre choix.',
     requestCar: 'Demander une voiture',
     chatWhatsApp: 'Écrire sur WhatsApp',
-    destEyebrow: 'Destination',
+    destEyebrow: 'Vers quel port ?',
     destTitle: 'Vers quel port envoyer la voiture ?',
     destLead:
       'Baltimore est le port de départ. Choisissez un port d’arrivée pour voir la distance à vol d’oiseau à travers l’Atlantique.',
