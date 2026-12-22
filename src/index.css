@@ -352,37 +352,41 @@ textarea {
 .route-map {
   width: 100%;
   height: auto;
+  aspect-ratio: 804 / 411;
   display: block;
   background: #0a2034;
 }
 
 .map-grid line {
-  stroke: rgba(255, 255, 255, 0.045);
+  stroke: #102d45;
   stroke-width: 1;
 }
 
 .map-land {
-  fill: #1d4e6b;
-}
-
-.map-land-europe {
-  fill: #2a6280;
+  fill: #1d3a57;
 }
 
 .map-label,
 .map-port-label {
-  fill: #d5dee8;
+  fill: #b7c6d4;
   font-size: 9px;
-  font-family: var(--mono);
-  letter-spacing: 0.03em;
+  font-family: var(--sans);
+  font-weight: 500;
+  letter-spacing: 0.01em;
   paint-order: stroke;
   stroke: #0a2034;
-  stroke-width: 3px;
+  stroke-width: 2.5px;
+}
+
+.map-label {
+  fill: #e7eef5;
+  font-size: 10px;
+  letter-spacing: 0.04em;
 }
 
 .map-port-label.is-active {
   fill: #fff;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .map-port-hit {
@@ -391,7 +395,7 @@ textarea {
 }
 
 .map-port {
-  fill: #f4f7fb;
+  fill: #9fb3c8;
   cursor: pointer;
 }
 
@@ -402,7 +406,7 @@ textarea {
 .map-port-ring {
   fill: none;
   stroke: var(--amber);
-  stroke-width: 2;
+  stroke-width: 1.6;
 }
 
 .route-arc {
@@ -1119,11 +1123,21 @@ fieldset.field {
 
   .dest-panel {
     grid-template-columns: 1.72fr 0.78fr;
-    align-items: stretch;
+    align-items: start;
   }
 
   .dest-fields {
-    padding: 26px 24px;
+    padding: 16px 22px 14px;
+  }
+
+  .dest-fields .dest-stats {
+    gap: 8px;
+    margin: 10px 0 8px;
+  }
+
+  .dest-fields .fine-print {
+    font-size: 0.82rem;
+    line-height: 1.35;
   }
 
   .steps {
@@ -1151,10 +1165,6 @@ fieldset.field {
   .hero h1 {
     font-size: 2.6rem;
     max-width: none;
-  }
-
-  .map-port-label:not(.is-active) {
-    display: none;
   }
 }
 
