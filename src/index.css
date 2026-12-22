@@ -22,7 +22,7 @@
   color: var(--ink);
   background: var(--paper);
   font-family: var(--sans);
-  font-size: 16px;
+  font-size: 17px;
   line-height: 1.55;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -207,9 +207,9 @@ textarea {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(12, 27, 46, 0.55), rgba(12, 27, 46, 0.88) 72%),
-    url("/photos/hero-port.jpg") center / cover no-repeat;
-  opacity: 0.42;
+    linear-gradient(180deg, rgba(12, 27, 46, 0.78), rgba(12, 27, 46, 0.94) 80%),
+    url("/photos/container-yard.jpg") center 30% / cover no-repeat;
+  opacity: 0.28;
 }
 
 .hero .wrap,
@@ -264,8 +264,8 @@ textarea {
 }
 
 .hero h1 {
-  font-size: clamp(2.5rem, 7vw, 5.1rem);
-  max-width: 13ch;
+  font-size: clamp(2.6rem, 6.4vw, 5.15rem);
+  max-width: 18ch;
 }
 
 .hero h1 em {
@@ -365,10 +365,14 @@ textarea {
   fill: #1d4e6b;
 }
 
+.map-land-europe {
+  fill: #2a6280;
+}
+
 .map-label,
 .map-port-label {
   fill: #d5dee8;
-  font-size: 10px;
+  font-size: 9px;
   font-family: var(--mono);
   letter-spacing: 0.03em;
   paint-order: stroke;
@@ -585,8 +589,11 @@ fieldset.field {
 .vehicle-card,
 .faq-item {
   background: #fff;
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
+  border-radius: 12px;
+}
+
+.panel {
+  box-shadow: 0 18px 40px rgba(12, 27, 46, 0.08);
 }
 
 .steps li {
@@ -642,8 +649,7 @@ fieldset.field {
 }
 
 .vehicle-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 18px 34px rgba(12, 27, 46, 0.12);
+  transform: none;
 }
 
 .vehicle-photo {
@@ -1036,12 +1042,7 @@ fieldset.field {
   font-size: 0.92rem;
 }
 
-.reveal {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.5s ease, transform 0.5s ease;
-}
-
+.reveal,
 .reveal.is-visible {
   opacity: 1;
   transform: none;
@@ -1147,6 +1148,11 @@ fieldset.field {
 }
 
 @media (max-width: 759px) {
+  .hero h1 {
+    font-size: 2.6rem;
+    max-width: none;
+  }
+
   .map-port-label:not(.is-active) {
     display: none;
   }

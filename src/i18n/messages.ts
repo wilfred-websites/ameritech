@@ -143,7 +143,7 @@ export const messages: Record<Lang, Messages> = {
     heroTitleAccent: 'shipped to your port',
     heroTitleRest: 'in West Africa.',
     heroLead:
-      'Tell us the vehicle you need. We search auctions across the United States, wait for your approval before any bid, prepare the export paperwork, and ship from Baltimore to the West African port you choose.',
+      'Tell us the car you want. We find it at auctions across the United States, wait for your approval, prepare the title and export paperwork, and ship it from Baltimore to your port.',
     requestCar: 'Request a car',
     chatWhatsApp: 'Chat on WhatsApp',
     destEyebrow: 'Where should it go?',
@@ -154,7 +154,7 @@ export const messages: Record<Lang, Messages> = {
     destTo: 'To',
     destDistance: 'Straight-line distance',
     destDistanceNote:
-      'This is a straight-line distance, not a shipping route or an arrival estimate. Vessel schedules vary. You get a timing estimate when you approve a car.',
+      'Straight-line distance only. Sailing times vary by vessel and schedule. You get an estimate when you approve a car.',
     destSelect: 'Destination port',
     originName: 'Port of Baltimore, MD',
     howEyebrow: 'How it works',
@@ -408,7 +408,7 @@ export const messages: Record<Lang, Messages> = {
     heroTitleAccent: 'expédiées jusqu’à votre port',
     heroTitleRest: 'en Afrique de l’Ouest.',
     heroLead:
-      'Dites-nous le véhicule qu’il vous faut. Nous cherchons dans les enchères aux États-Unis, nous attendons votre accord avant toute offre, nous préparons les papiers d’export, puis nous expédions depuis Baltimore vers le port ouest-africain de votre choix.',
+      'Dites-nous la voiture que vous voulez. Nous la trouvons aux enchères aux États-Unis, nous attendons votre accord, nous préparons le titre et les papiers d’export, puis nous l’expédions de Baltimore jusqu’à votre port.',
     requestCar: 'Demander une voiture',
     chatWhatsApp: 'Écrire sur WhatsApp',
     destEyebrow: 'Vers quel port ?',
@@ -419,7 +419,7 @@ export const messages: Record<Lang, Messages> = {
     destTo: 'Vers',
     destDistance: 'Distance à vol d’oiseau',
     destDistanceNote:
-      'Il s’agit d’une distance à vol d’oiseau, pas d’un itinéraire maritime ni d’un délai d’arrivée. Les horaires des navires varient. Vous recevez une estimation de délai lorsque vous validez une voiture.',
+      'Distance à vol d’oiseau seulement. Les délais de navigation varient selon le navire et l’horaire. Vous recevez une estimation lorsque vous validez une voiture.',
     destSelect: 'Port de destination',
     originName: 'Port de Baltimore, MD',
     howEyebrow: 'Comment ça marche',

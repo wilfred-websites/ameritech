@@ -2,7 +2,7 @@ import { useState } from 'react'
 import type { Messages } from '../i18n/messages'
 
 export function Faq({ copy }: { copy: Messages }) {
-  const [open, setOpen] = useState<number[]>([0])
+  const [open, setOpen] = useState<number[]>([])
 
   function toggle(index: number) {
     setOpen((current) =>
