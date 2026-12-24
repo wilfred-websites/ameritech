@@ -1,5 +1,7 @@
 # AmeriTech
 
+> **Work in progress.** This site is still being built. Layout, copy, and features may change, and it is not ready to treat as a finished product.
+
 AmeriTech is a single-page site for requesting U.S. auction cars and shipping them from Baltimore to West African ports. Visitors can switch between English and French, choose a destination, review a WhatsApp message, and try a labeled sample tracking timeline.
 
 This is a front-end demo. It does not connect to a live tracking backend, and WhatsApp sending stays off until a destination number is confirmed.
